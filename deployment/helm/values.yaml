@@ -1,0 +1,24 @@
+replicaCount: 2
+
+backend:
+  image:
+    repository: travelport-backend
+    pullPolicy: IfNotPresent
+    tag: "latest"
+  service:
+    type: ClusterIP
+    port: 80
+
+frontend:
+  image:
+    repository: travelport-frontend
+    pullPolicy: IfNotPresent
+    tag: "latest"
+  service:
+    type: LoadBalancer
+    port: 80
+
+postgres:
+  enabled: true
+  user: postgres
+  database: travelport_db

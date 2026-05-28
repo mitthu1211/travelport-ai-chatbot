@@ -1,0 +1,6 @@
+apiVersion: v2
+name: travelport-ai-chatbot
+description: A Helm chart for Travelport AI Infrastructure Chatbot
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

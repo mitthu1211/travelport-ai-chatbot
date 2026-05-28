@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: travelport-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: travelport-backend
+  template:
+    metadata:
+      labels:
+        app: travelport-backend
+    spec:
+      containers:
+      - name: backend
+        image: travelport-backend:latest
+        ports:
+        - containerPort: 8000
+        envFrom:
+        - secretRef:
+            name: travelport-secrets
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: travelport-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: travelport-frontend
+  template:
+    metadata:
+      labels:
+        app: travelport-frontend
+    spec:
+      containers:
+      - name: frontend
+        image: travelport-frontend:latest
+        ports:
+        - containerPort: 5173
