@@ -49,7 +49,20 @@ const ChatWindow = () => {
       if (matchedServers.length > 0) {
         if (matchedServers.length === 1) {
           const s = matchedServers[0];
-          responseText = `Yes, I found **${s.hostname}**. It has the IP address **${s.ip}** and runs **${s.os}**. It is a **${s.env}** server used for the **${s.app}** application. The owner is **${s.owner}**.`;
+          
+          if (query.includes('owner')) {
+            responseText = `The owner of **${s.hostname}** is **${s.owner}**.`;
+          } else if (query.includes('ip')) {
+            responseText = `The IP address of **${s.hostname}** is **${s.ip}**.`;
+          } else if (query.includes('os') || query.includes('operating system')) {
+            responseText = `**${s.hostname}** runs on **${s.os}**.`;
+          } else if (query.includes('environment') || query.includes('env')) {
+            responseText = `**${s.hostname}** is in the **${s.env}** environment.`;
+          } else if (query.includes('application') || query.includes('app')) {
+            responseText = `**${s.hostname}** belongs to the **${s.app}** application.`;
+          } else {
+            responseText = `Yes, I found **${s.hostname}**. It has the IP address **${s.ip}** and runs **${s.os}**. It is a **${s.env}** server used for the **${s.app}** application. The owner is **${s.owner}**.`;
+          }
         } else {
           responseText = `I found multiple servers matching your query:\n` + matchedServers.map(s => `- **${s.hostname}** (${s.env}, IP: ${s.ip}) owned by ${s.owner}`).join('\n');
         }
